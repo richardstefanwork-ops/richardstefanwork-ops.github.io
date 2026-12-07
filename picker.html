@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>NaučMa – výber súborov</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4f7f5;color:#17312a;margin:0;padding:24px;text-align:center}
+a.btn{display:inline-block;margin-top:16px;padding:14px 22px;border-radius:12px;background:#1E7F68;color:#fff;text-decoration:none;font-weight:600}
+#msg{margin-top:40px;font-size:17px}
+</style>
+</head>
+<body>
+<div id="msg">Načítavam výber súborov z Google Drive…</div>
+<div id="back"></div>
+<script>
+// The access token stays in the URL fragment, which the browser never sends to any server.
+var p = new URLSearchParams(location.hash.slice(1));
+history.replaceState(null, '', location.pathname);
+var token = p.get('token'), key = p.get('key'), app = p.get('app');
+var allowed = ['naucmapicker', 'naucma1picker'];
+var ret = allowed.indexOf(p.get('ret')) >= 0 ? p.get('ret') : 'naucmapicker';
+function msg(t){document.getElementById('msg').textContent = t;}
+function goBack(url, label){
+  var b = document.getElementById('back');
+  b.innerHTML = '';
+  var a = document.createElement('a');
+  a.className = 'btn'; a.href = url; a.textContent = label;
+  b.appendChild(a);
+  location.href = url;
+}
+function b64url(s){
+  return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function show(){
+  var view = new google.picker.DocsView(google.picker.ViewId.DOCS)
+    .setIncludeFolders(true)
+    .setSelectFolderEnabled(false)
+    .setMimeTypes('application/vnd.google-apps.document,application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  new google.picker.PickerBuilder()
+    .enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
+    .setOAuthToken(token)
+    .setDeveloperKey(key)
+    .setAppId(app)
+    .addView(view)
+    .setCallback(function(data){
+      if (data.action === google.picker.Action.PICKED) {
+        var docs = (data.docs || []).map(function(d){
+          return {id:d.id, name:d.name, mimeType:d.mimeType, sizeBytes:d.sizeBytes};
+        });
+        msg('Hotovo. Vráť sa do NaučMa.');
+        goBack(ret + '://picked?d=' + b64url(JSON.stringify(docs)), 'Späť do NaučMa');
+      } else if (data.action === google.picker.Action.CANCEL) {
+        msg('Výber je zrušený.');
+        goBack(ret + '://cancel', 'Späť do NaučMa');
+      }
+    })
+    .build()
+    .setVisible(true);
+}
+if (!token || !key || !app) {
+  msg('Chýbajú údaje z aplikácie. Otvor výber súborov znova z NaučMa.');
+} else {
+  var s = document.createElement('script');
+  s.src = 'https://apis.google.com/js/api.js';
+  s.onload = function(){ gapi.load('picker', {callback: show}); };
+  s.onerror = function(){ msg('Google Picker sa nepodarilo načítať. Skontroluj internet.'); };
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
