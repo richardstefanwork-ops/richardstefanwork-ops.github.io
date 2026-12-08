@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>NaučMa – výber súborov</title>
+<title>NaučMa Premium – výber súborov</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#f4f7f5;color:#17312a;margin:0;padding:24px;text-align:center}
 a.btn{display:inline-block;margin-top:16px;padding:14px 22px;border-radius:12px;background:#1E7F68;color:#fff;text-decoration:none;font-weight:600}
@@ -21,17 +21,16 @@ history.replaceState(null, '', location.pathname);
 var token = p.get('token'), key = p.get('key'), app = p.get('app');
 var allowed = ['naucmapicker', 'naucma1picker'];
 var ret = allowed.indexOf(p.get('ret')) >= 0 ? p.get('ret') : 'naucmapicker';
-// mode: files (all readable files and folders), folder (one folder), notebook or empty (documents only, older apps).
-var mode = ['files', 'folder', 'notebook'].indexOf(p.get('mode')) >= 0 ? p.get('mode') : 'notebook';
-var FOLDER = 'application/vnd.google-apps.folder';
+// mode: files (all readable files), notebook or empty (documents only, older apps).
+// Folders cannot be selected: with the drive.file permission Google shares only the folder itself, not the files inside it.
+var mode = ['files', 'notebook'].indexOf(p.get('mode')) >= 0 ? p.get('mode') : 'notebook';
 var READABLE = [
   'application/vnd.google-apps.document',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   'application/pdf', 'text/plain', 'text/markdown',
   'image/png', 'image/jpeg', 'image/webp',
   'audio/mp4', 'audio/x-m4a', 'audio/m4a', 'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav',
-  'audio/ogg', 'audio/aac', 'audio/opus', 'audio/webm',
-  FOLDER
+  'audio/ogg', 'audio/aac', 'audio/opus', 'audio/webm'
 ].join(',');
 function msg(t){document.getElementById('msg').textContent = t;}
 function goBack(url, label){
@@ -47,15 +46,10 @@ function b64url(s){
 }
 function show(){
   var view;
-  if (mode === 'folder') {
-    view = new google.picker.DocsView(google.picker.ViewId.FOLDERS)
-      .setIncludeFolders(true)
-      .setSelectFolderEnabled(true)
-      .setMimeTypes(FOLDER);
-  } else if (mode === 'files') {
+  if (mode === 'files') {
     view = new google.picker.DocsView(google.picker.ViewId.DOCS)
       .setIncludeFolders(true)
-      .setSelectFolderEnabled(true)
+      .setSelectFolderEnabled(false)
       .setMimeTypes(READABLE);
   } else {
     view = new google.picker.DocsView(google.picker.ViewId.DOCS)
@@ -64,8 +58,7 @@ function show(){
       .setMimeTypes('application/vnd.google-apps.document,application/vnd.openxmlformats-officedocument.wordprocessingml.document');
   }
   var builder = new google.picker.PickerBuilder();
-  if (mode !== 'folder') builder = builder.enableFeature(google.picker.Feature.MULTISELECT_ENABLED);
-  builder
+  builder = builder.enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
     .setOAuthToken(token)
     .setDeveloperKey(key)
     .setAppId(app)
@@ -75,18 +68,18 @@ function show(){
         var docs = (data.docs || []).map(function(d){
           return {id:d.id, name:d.name, mimeType:d.mimeType, sizeBytes:d.sizeBytes};
         });
-        msg('Hotovo. Vráť sa do NaučMa.');
-        goBack(ret + '://picked?d=' + b64url(JSON.stringify(docs)), 'Späť do NaučMa');
+        msg('Hotovo. Vráť sa do NaučMa Premium.');
+        goBack(ret + '://picked?d=' + b64url(JSON.stringify(docs)), 'Späť do NaučMa Premium');
       } else if (data.action === google.picker.Action.CANCEL) {
         msg('Výber je zrušený.');
-        goBack(ret + '://cancel', 'Späť do NaučMa');
+        goBack(ret + '://cancel', 'Späť do NaučMa Premium');
       }
     })
     .build()
     .setVisible(true);
 }
 if (!token || !key || !app) {
-  msg('Chýbajú údaje z aplikácie. Otvor výber súborov znova z NaučMa.');
+  msg('Chýbajú údaje z aplikácie. Otvor výber súborov znova z NaučMa Premium.');
 } else {
   var s = document.createElement('script');
   s.src = 'https://apis.google.com/js/api.js';
