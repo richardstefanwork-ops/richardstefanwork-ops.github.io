@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <base href="/naucma-bO5YvWh5tAUNPCR2RBw2ZUPJ/">
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="strict-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="NaučMa – študijná aplikácia">
+  <meta name="theme-color" content="#F4F1EB">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="NaučMa">
+  <meta name="application-name" content="NaučMa">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261210174623">
+  <link rel="icon" type="image/png" href="favicon.png?v=20261210174623">
+  <link rel="manifest" href="manifest.json?v=20261210174623">
+  <title>NaučMa</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #F4F1EB; }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #F4F1EB; font-family: -apple-system, system-ui, sans-serif; color: #1C2B4A; transition: opacity .25s; z-index: 10; }
+    #splash img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+    #splash p { margin-top: 18px; font-size: 17px; font-weight: 600; }
+    #splash small { margin-top: 6px; color: #667085; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div id="splash"><img src="apple-touch-icon.png?v=20261210174623" alt=""><p>NaučMa</p><small id="splash-note">Načítavam…</small></div>
+  <script>
+    window.NAUCMA_BUILD = '20261210174623';
+    // Own service worker: always asks the server first (new deploy is used on the next launch), cache only offline.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js?v=20261210174623', { scope: './', updateViaCache: 'none' })
+        .then(function (r) { r.update().catch(function () {}); })
+        .catch(function () {});
+    }
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (s) { s.style.opacity = '0'; setTimeout(function () { s.remove(); }, 300); }
+    });
+    setTimeout(function () {
+      var n = document.getElementById('splash-note');
+      if (n && document.getElementById('splash')) n.textContent = 'Stále načítavam… skontroluj pripojenie.';
+    }, 15000);
+  </script>
+  <script src="naucma_drive.js?v=20261210174623"></script>
+  <script src="flutter_bootstrap.js?v=20261210174623" async></script>
+</body>
+</html>

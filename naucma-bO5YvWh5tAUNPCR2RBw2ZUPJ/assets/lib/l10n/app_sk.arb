@@ -1,0 +1,34 @@
+{
+  "@@locale": "sk",
+  "today": "Dnes",
+  "materials": "Materiály",
+  "study": "Učenie",
+  "duties": "Povinnosti",
+  "more": "Viac",
+  "helper": "Pomocník",
+  "recording": "Nahrávanie",
+  "helloInformal": "Ahoj",
+  "helloFormal": "Dobrý deň",
+  "addMaterial": "Pridať materiál",
+  "startStudy": "Začať učenie",
+  "continueLearning": "Pokračovať v učení",
+  "recentFiles": "Naposledy zmenené",
+  "unclassified": "Nezaradené",
+  "search": "Hľadať",
+  "settings": "Nastavenia",
+  "privacy": "Súkromie a údaje",
+  "backup": "Záloha",
+  "donate": "Podporiť tvorcu",
+  "walkthrough": "Prehliadka",
+  "disclosureTitle": "Čo odíde z telefónu",
+  "disclosureBody": "Otázka, vybrané úryvky a zapnutý profil pôjdu poskytovateľovi {provider}. Môžeš to zrušiť.",
+  "@disclosureBody": {
+    "placeholders": {
+      "provider": {"type": "String"}
+    }
+  },
+  "send": "Odoslať",
+  "cancel": "Zrušiť",
+  "save": "Uložiť",
+  "confirm": "Potvrdiť"
+}
