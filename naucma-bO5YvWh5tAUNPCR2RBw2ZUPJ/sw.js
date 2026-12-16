@@ -1,4 +1,4 @@
-/* NaučMa web – service worker. Build: 20261210174623
+/* NaučMa web – service worker. Build: 20261216084001
  * Network first (revalidated with the server on every launch), so a new deploy is picked up on the
  * next launch. The cache is only a fallback for offline use. */
 const CACHE = 'naucma-runtime-v1';

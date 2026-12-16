@@ -14,9 +14,9 @@
   <meta name="apple-mobile-web-app-title" content="NaučMa">
   <meta name="application-name" content="NaučMa">
   <meta name="format-detection" content="telephone=no">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261210174623">
-  <link rel="icon" type="image/png" href="favicon.png?v=20261210174623">
-  <link rel="manifest" href="manifest.json?v=20261210174623">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261216084001">
+  <link rel="icon" type="image/png" href="favicon.png?v=20261216084001">
+  <link rel="manifest" href="manifest.json?v=20261216084001">
   <title>NaučMa</title>
   <style>
     html, body { margin: 0; height: 100%; background: #F4F1EB; }
@@ -28,12 +28,12 @@
   </style>
 </head>
 <body>
-  <div id="splash"><img src="apple-touch-icon.png?v=20261210174623" alt=""><p>NaučMa</p><small id="splash-note">Načítavam…</small></div>
+  <div id="splash"><img src="apple-touch-icon.png?v=20261216084001" alt=""><p>NaučMa</p><small id="splash-note">Načítavam…</small></div>
   <script>
-    window.NAUCMA_BUILD = '20261210174623';
+    window.NAUCMA_BUILD = '20261216084001';
     // Own service worker: always asks the server first (new deploy is used on the next launch), cache only offline.
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js?v=20261210174623', { scope: './', updateViaCache: 'none' })
+      navigator.serviceWorker.register('sw.js?v=20261216084001', { scope: './', updateViaCache: 'none' })
         .then(function (r) { r.update().catch(function () {}); })
         .catch(function () {});
     }
@@ -46,7 +46,7 @@
       if (n && document.getElementById('splash')) n.textContent = 'Stále načítavam… skontroluj pripojenie.';
     }, 15000);
   </script>
-  <script src="naucma_drive.js?v=20261210174623"></script>
-  <script src="flutter_bootstrap.js?v=20261210174623" async></script>
+  <script src="naucma_drive.js?v=20261216084001"></script>
+  <script src="flutter_bootstrap.js?v=20261216084001" async></script>
 </body>
 </html>
